@@ -182,6 +182,7 @@ class NautobotInventory:  # pylint: disable=R0902
         query_filters: QueryFilters = None,
         device_query_filters: QueryFilters = None,
         vm_query_filters: QueryFilters = None,
+        include_default: Union[str, None] = None,
     ) -> None:
         """Nautobot nornir class initialization."""
         self.nautobot_url = nautobot_url or os.getenv("NAUTOBOT_URL")
@@ -198,6 +199,7 @@ class NautobotInventory:  # pylint: disable=R0902
         self.ssl_verify = ssl_verify
         self.pynautobot_dict = pynautobot_dict
         self.enable_threading = enable_threading
+        self.include_default = include_default
         self._verify_required()
         self._api_session = None
         self._devices = None
@@ -241,6 +243,7 @@ class NautobotInventory:  # pylint: disable=R0902
                 token=self.nautobot_token,
                 threading=self.enable_threading,
                 verify=self.ssl_verify,
+                include_default=self.include_default,
             )
             self.api_session.params = {"depth": 1}
 
